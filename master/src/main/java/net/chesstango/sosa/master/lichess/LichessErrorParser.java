@@ -13,11 +13,11 @@ import tools.jackson.databind.ObjectMapper;
 @Component
 public class LichessErrorParser {
 
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     public LichessError parse(String jsonString) {
         try {
-            ObjectMapper objectMapper = new ObjectMapper();
-
-            JsonNode rootNode = objectMapper.readTree(jsonString);
+            JsonNode rootNode = OBJECT_MAPPER.readTree(jsonString);
 
             JsonNode rateLimitNode = rootNode.get("ratelimit");
 
