@@ -18,7 +18,7 @@ public class LichessErrorParserTest {
 
     @Test
     void parseTooManyGamesTest() {
-        Object result = lichessErrorParser.parse("""
+        LichessError result = lichessErrorParser.parse("""
                 {
                  "error": "You played 100 games against other bots today, please wait before challenging another bot.",
                  "ratelimit":{
@@ -28,21 +28,27 @@ public class LichessErrorParserTest {
                 }
                 """);
 
-        assertNotNull(result);
-        assertInstanceOf(RetryIn.class, result);
-
-        RetryIn retryIn = (RetryIn) result;
-        assertEquals(27594L, retryIn.seconds());
+        LichessError.RateLimited rateLimited = assertInstanceOf(LichessError.RateLimited.class, result);
+        assertEquals(27594L, rateLimited.retryIn().seconds());
     }
 
 
     @Test
     void parseAnyTest() {
-        Object result = lichessErrorParser.parse("bla");
+        LichessError result = lichessErrorParser.parse("bla");
 
-        assertNotNull(result);
-        assertInstanceOf(String.class, result);
+        assertEquals(new LichessError.RawError("bla"), result);
+    }
 
-        assertEquals("bla", result);
+    @Test
+    void parseOtherRateLimitTest() {
+        String payload = "{\"ratelimit\":{\"key\":\"other\",\"seconds\":10}}";
+        assertEquals(new LichessError.RawError(payload), lichessErrorParser.parse(payload));
+    }
+
+    @Test
+    void parseJsonWithoutRateLimitTest() {
+        String payload = "{\"error\":\"Too many requests\"}";
+        assertEquals(new LichessError.RawError(payload), lichessErrorParser.parse(payload));
     }
 }
