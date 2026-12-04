@@ -249,7 +249,7 @@ public class ChallengeHandlerTest {
     void onLichessTooManyExpired_games_resumesAcceptingChallenges() {
         challengeHandler.onLichessTooManyGamesPlayed();
 
-        LichessTooManyExpired expiredEvent = new LichessTooManyExpired(this, LichessTooManyExpired.ExpirationType.GAMES);
+        LichessTooManyExpired expiredEvent = new LichessTooManyExpired(LichessTooManyExpired.ExpirationType.GAMES);
         challengeHandler.onLichessTooManyExpired(expiredEvent);
 
         Event.ChallengeCreatedEvent event = setupChallengeEvent(
@@ -274,7 +274,7 @@ public class ChallengeHandlerTest {
     void onLichessTooManyExpired_requests_doesNotResumeAcceptingChallenges() {
         challengeHandler.onLichessTooManyGamesPlayed();
 
-        LichessTooManyExpired expiredEvent = new LichessTooManyExpired(this, LichessTooManyExpired.ExpirationType.REQUESTS);
+        LichessTooManyExpired expiredEvent = new LichessTooManyExpired(LichessTooManyExpired.ExpirationType.REQUESTS);
         challengeHandler.onLichessTooManyExpired(expiredEvent);
 
         Event.ChallengeCreatedEvent event = mock(Event.ChallengeCreatedEvent.class);

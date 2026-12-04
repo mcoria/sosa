@@ -69,8 +69,7 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyGamesPlayed> captor = ArgumentCaptor.forClass(LichessTooManyGamesPlayed.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(lichessClientWrapper, captor.getValue().getSource());
-        assertSame(retryIn, captor.getValue().getRetryIn());
+        assertSame(retryIn, captor.getValue().retryIn());
     }
 
     @Test
@@ -88,7 +87,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -115,7 +113,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -142,7 +139,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -169,7 +165,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -196,7 +191,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -224,7 +218,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -252,7 +245,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -280,7 +272,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -303,7 +294,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -326,7 +316,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -349,7 +338,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -372,7 +360,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -395,7 +382,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -418,7 +404,6 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 
     @Test
@@ -441,6 +426,5 @@ public class LichessClientWrapperTest {
 
         ArgumentCaptor<LichessTooManyRequestsSent> captor = ArgumentCaptor.forClass(LichessTooManyRequestsSent.class);
         verify(applicationEventPublisher).publishEvent(captor.capture());
-        assertSame(exception, captor.getValue().getSource());
     }
 }

@@ -77,7 +77,7 @@ public class DynamicScheduler {
         try {
             log.info("Scheduling Expired Timer Event for accepting CHALLENGES again");
 
-            RetryIn retryIn = lichessTooManyGamesPlayed.getRetryIn();
+            RetryIn retryIn = lichessTooManyGamesPlayed.retryIn();
 
             Trigger trigger = TriggerBuilder.newTrigger()
                     .forJob(publishExpiredTimerEventGamesJob)
@@ -98,7 +98,7 @@ public class DynamicScheduler {
     @EventListener
     public void onLichessTooManyExpired(LichessTooManyExpired lichessTooManyExpired) {
         try {
-            switch (lichessTooManyExpired.getExpirationType()) {
+            switch (lichessTooManyExpired.expirationType()) {
                 case GAMES:
                     break;
                 case REQUESTS:

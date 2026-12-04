@@ -38,10 +38,10 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.challenge(user, challengeBuilderConsumer);
         } catch (TooManyGamesException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyGamesPlayed(this, e.getRetryIn()));
+            applicationEventPublisher.publishEvent(new LichessTooManyGamesPlayed(e.getRetryIn()));
             throw e;
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -52,7 +52,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.streamEvents();
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -63,7 +63,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.botsOnline();
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -74,7 +74,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.meOngoingGames();
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -85,7 +85,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.getProfile();
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -97,7 +97,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.findUser(username);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -108,7 +108,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.getChallenge(challengeId);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -119,7 +119,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             return lichessClientImp.isOnline(theBot);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -130,7 +130,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.challengeAccept(challengeId);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -141,7 +141,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.challengeDecline(challengeId);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -152,7 +152,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.cancelChallenge(challengeId);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -163,7 +163,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.gameMove(gameId, moveUci);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -174,7 +174,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.gameResign(gameId);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -185,7 +185,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.gameChat(gameId, message);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }
@@ -196,7 +196,7 @@ public class LichessClientWrapper implements LichessClient {
         try {
             lichessClientImp.gameAbort(gameId);
         } catch (TooManyRequestsException e) {
-            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent(e));
+            applicationEventPublisher.publishEvent(new LichessTooManyRequestsSent());
             throw e;
         }
     }

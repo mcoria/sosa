@@ -70,9 +70,9 @@ public class GameEventsLoopReader implements Runnable {
         }
 
         if (gameLoopException) {
-            applicationEventPublisher.publishEvent(new GameEventsLoopException(this));
+            applicationEventPublisher.publishEvent(new GameEventsLoopException());
         } else {
-            applicationEventPublisher.publishEvent(new GameEventsLoopFinished(this));
+            applicationEventPublisher.publishEvent(new GameEventsLoopFinished());
         }
     }
 
@@ -111,7 +111,7 @@ public class GameEventsLoopReader implements Runnable {
         log.info("[{}] GameStateEvent.State: {}", gameId, state);
 
         if (state.moveList().size() >= 2) {
-            applicationEventPublisher.publishEvent(new GameInProgress(this));
+            applicationEventPublisher.publishEvent(new GameInProgress());
         }
 
         Enums.Status status = state.status();

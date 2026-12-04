@@ -46,7 +46,7 @@ public class ChallengeHandler {
 
     @EventListener
     public void onLichessTooManyExpired(LichessTooManyExpired lichessTooManyExpired) {
-        switch (lichessTooManyExpired.getExpirationType()) {
+        switch (lichessTooManyExpired.expirationType()) {
             case GAMES:
                 startAcceptingChallenges();
                 break;

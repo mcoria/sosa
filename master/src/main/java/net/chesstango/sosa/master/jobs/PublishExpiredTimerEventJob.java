@@ -34,9 +34,9 @@ public class PublishExpiredTimerEventJob extends QuartzJobBean {
             String expirationType = context.getJobDetail().getJobDataMap().getString("expirationType");
 
             if (expirationType.equals("GAMES")) {
-                applicationEventPublisher.publishEvent(new LichessTooManyExpired(this, GAMES));
+                applicationEventPublisher.publishEvent(new LichessTooManyExpired(GAMES));
             } else if (expirationType.equals("REQUESTS")) {
-                applicationEventPublisher.publishEvent(new LichessTooManyExpired(this, REQUESTS));
+                applicationEventPublisher.publishEvent(new LichessTooManyExpired(REQUESTS));
             } else {
                 log.warn("ExpirationType not supported {}", expirationType);
             }
