@@ -36,23 +36,20 @@ public class ChallengeHandler {
     }
 
     public void handleChallengeEvent(Event event) {
-        switch (event.type()) {
-            case challenge -> challengeCreated((Event.ChallengeCreatedEvent) event);
-            case challengeCanceled -> challengeCanceled((Event.ChallengeCanceledEvent) event);
-            case challengeDeclined -> challengeDeclined((Event.ChallengeDeclinedEvent) event);
+        switch (event) {
+            case Event.ChallengeCreatedEvent created -> challengeCreated(created);
+            case Event.ChallengeCanceledEvent canceled -> challengeCanceled(canceled);
+            case Event.ChallengeDeclinedEvent declined -> challengeDeclined(declined);
+            default -> {}
         }
     }
 
     @EventListener
     public void onLichessTooManyExpired(LichessTooManyExpired lichessTooManyExpired) {
-        switch (lichessTooManyExpired.getExpirationType()) {
-            case GAMES:
-                startAcceptingChallenges();
-                break;
-            case REQUESTS:
-                break;
-            default:
-                break;
+        switch (lichessTooManyExpired.expirationType()) {
+            case GAMES -> startAcceptingChallenges();
+            case REQUESTS -> {}
+            default -> {}
         }
     }
 
@@ -75,28 +72,27 @@ public class ChallengeHandler {
                     .players()
                     .challengerOpt();
 
-            if (challengerPlayerOpt.isEmpty()) {
-                log.warn("[{}] Challenge has no challenger", event.id());
-                sendDeclineChallenge(event);
-                return;
-            }
-
-            ChallengeInfo.Player challengerPlayer = challengerPlayerOpt.get();
-
-            if (isChallengeAcceptable(event, challengerPlayer)) {
-                boolean isHuman = isChallengerHuman(challengerPlayer);
-                if (sosaState.isChallengeAcceptable(isHuman)) {
-                    log.info("[{}] Challenge acceptable", event.id());
-                    sendAcceptChallenge(event);
-                    sosaState.addChallenge(event.id());
-                } else {
-                    log.info("[{}] There is no available worker to accept this challenge", event.id());
-                    sendDeclineChallenge(event);
-                }
-            } else {
-                log.info("[{}] Challenge not acceptable", event.id());
-                sendDeclineChallenge(event);
-            }
+            challengerPlayerOpt.ifPresentOrElse(
+                    challengerPlayer -> {
+                        if (isChallengeAcceptable(event, challengerPlayer)) {
+                            boolean isHuman = isChallengerHuman(challengerPlayer);
+                            if (sosaState.isChallengeAcceptable(isHuman)) {
+                                log.info("[{}] Challenge acceptable", event.id());
+                                sendAcceptChallenge(event);
+                                sosaState.addChallenge(event.id());
+                            } else {
+                                log.info("[{}] There is no available worker to accept this challenge", event.id());
+                                sendDeclineChallenge(event);
+                            }
+                        } else {
+                            log.info("[{}] Challenge not acceptable", event.id());
+                            sendDeclineChallenge(event);
+                        }
+                    },
+                    () -> {
+                        log.warn("[{}] Challenge has no challenger", event.id());
+                        sendDeclineChallenge(event);
+                    });
         } else {
             log.info("[{}] Not accepting more challenges at this time", event.id());
             sendDeclineChallenge(event);

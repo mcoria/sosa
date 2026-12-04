@@ -144,7 +144,7 @@ public class DynamicSchedulerTest {
         );
 
         RetryIn retryIn = new RetryIn(120);
-        LichessTooManyGamesPlayed event = new LichessTooManyGamesPlayed(this, retryIn);
+        LichessTooManyGamesPlayed event = new LichessTooManyGamesPlayed(retryIn);
 
         dynamicScheduler.onLichessTooManyGamesPlayed(event);
 
@@ -170,7 +170,7 @@ public class DynamicSchedulerTest {
         );
 
         RetryIn retryIn = new RetryIn(60);
-        LichessTooManyGamesPlayed event = new LichessTooManyGamesPlayed(this, retryIn);
+        LichessTooManyGamesPlayed event = new LichessTooManyGamesPlayed(retryIn);
 
         when(scheduler.scheduleJob(any(Trigger.class))).thenThrow(new SchedulerException("Schedule games error"));
 
@@ -190,7 +190,7 @@ public class DynamicSchedulerTest {
                 true
         );
 
-        LichessTooManyExpired event = new LichessTooManyExpired(this, LichessTooManyExpired.ExpirationType.REQUESTS);
+        LichessTooManyExpired event = new LichessTooManyExpired(LichessTooManyExpired.ExpirationType.REQUESTS);
 
         dynamicScheduler.onLichessTooManyExpired(event);
 
@@ -208,7 +208,7 @@ public class DynamicSchedulerTest {
                 false
         );
 
-        LichessTooManyExpired event = new LichessTooManyExpired(this, LichessTooManyExpired.ExpirationType.REQUESTS);
+        LichessTooManyExpired event = new LichessTooManyExpired(LichessTooManyExpired.ExpirationType.REQUESTS);
 
         dynamicScheduler.onLichessTooManyExpired(event);
 
@@ -226,7 +226,7 @@ public class DynamicSchedulerTest {
                 true
         );
 
-        LichessTooManyExpired event = new LichessTooManyExpired(this, LichessTooManyExpired.ExpirationType.GAMES);
+        LichessTooManyExpired event = new LichessTooManyExpired(LichessTooManyExpired.ExpirationType.GAMES);
 
         dynamicScheduler.onLichessTooManyExpired(event);
 
@@ -246,7 +246,7 @@ public class DynamicSchedulerTest {
 
         doThrow(new SchedulerException("Resume error")).when(scheduler).resumeJob(challengeJobKey);
 
-        LichessTooManyExpired event = new LichessTooManyExpired(this, LichessTooManyExpired.ExpirationType.REQUESTS);
+        LichessTooManyExpired event = new LichessTooManyExpired(LichessTooManyExpired.ExpirationType.REQUESTS);
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> dynamicScheduler.onLichessTooManyExpired(event));
         assertThat(exception.getCause()).isInstanceOf(SchedulerException.class);

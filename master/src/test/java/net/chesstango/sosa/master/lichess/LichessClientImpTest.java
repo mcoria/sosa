@@ -96,6 +96,19 @@ public class LichessClientImpTest {
 
 
         assertEquals("Too many games", exception.getMessage());
-        assertEquals(27594, exception.getRetryIn().getSeconds());
+        assertEquals(27594, exception.getRetryIn().seconds());
+    }
+
+    @Test
+    void challengeTooManyRequestsTest() {
+        BotApiAuth botApiAuth = mock(BotApiAuth.class);
+        when(client.bot()).thenReturn(botApiAuth);
+        when(botApiAuth.challenge(anyString(), any())).thenReturn(One.fail(429, "Too Many Requests"));
+
+        User user = mock(UserProfileData.class);
+        when(user.id()).thenReturn("myId");
+        Consumer<ChallengesApiAuthCommon.ChallengeBuilder> challengeBuilderConsumer = mock(Consumer.class);
+
+        assertThrows(TooManyRequestsException.class, () -> lichessClientImp.challenge(user, challengeBuilderConsumer));
     }
 }

@@ -96,12 +96,10 @@ public class LichessClientImp implements LichessClient {
             log.warn("Challenging {} failed: {} {}", user.id(), status, message);
 
             if (status == TOO_MANY_REQUESTS) {
-                Object erroPayload = lichessErrorParser.parse(message);
-                if (erroPayload instanceof RetryIn retryIn) {
-                    throw new TooManyGamesException(retryIn);
-                } else {
-                    throw new TooManyRequestsException();
-                }
+                throw switch (lichessErrorParser.parse(message)) {
+                    case LichessError.RateLimited rateLimited -> new TooManyGamesException(rateLimited.retryIn());
+                    case LichessError.RawError rawError -> new TooManyRequestsException();
+                };
             }
             throw new RuntimeException(String.format("Challenging %s failed: %s %s", user.id(), status, message));
         }

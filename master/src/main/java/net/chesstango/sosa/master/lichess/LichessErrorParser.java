@@ -13,11 +13,11 @@ import tools.jackson.databind.ObjectMapper;
 @Component
 public class LichessErrorParser {
 
-    public Object parse(String jsonString) {
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
-            JsonNode rootNode = objectMapper.readTree(jsonString);
+    public LichessError parse(String jsonString) {
+        try {
+            JsonNode rootNode = OBJECT_MAPPER.readTree(jsonString);
 
             JsonNode rateLimitNode = rootNode.get("ratelimit");
 
@@ -25,7 +25,7 @@ public class LichessErrorParser {
                 String rateLimitKey = rateLimitNode.get("key").asString();
                 if ("bot.vsBot.day".equals(rateLimitKey)) {
                     long seconds = rateLimitNode.get("seconds").asLong();
-                    return new RetryIn(seconds);
+                    return new LichessError.RateLimited(new RetryIn(seconds));
                 }
             }
 
@@ -33,6 +33,6 @@ public class LichessErrorParser {
             log.warn("Error parsing payload: {}", jsonString);
         }
 
-        return jsonString;
+        return new LichessError.RawError(jsonString);
     }
 }

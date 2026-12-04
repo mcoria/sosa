@@ -77,12 +77,12 @@ public class DynamicScheduler {
         try {
             log.info("Scheduling Expired Timer Event for accepting CHALLENGES again");
 
-            RetryIn retryIn = lichessTooManyGamesPlayed.getRetryIn();
+            RetryIn retryIn = lichessTooManyGamesPlayed.retryIn();
 
             Trigger trigger = TriggerBuilder.newTrigger()
                     .forJob(publishExpiredTimerEventGamesJob)
                     .withIdentity("PublishTooManyExpiredTimerEventTrigger_Game-" + UUID.randomUUID())
-                    .startAt(DateBuilder.futureDate((int) retryIn.getSeconds(), DateBuilder.IntervalUnit.SECOND))
+                    .startAt(DateBuilder.futureDate((int) retryIn.seconds(), DateBuilder.IntervalUnit.SECOND))
                     .withSchedule(SimpleScheduleBuilder.simpleSchedule()
                             .withRepeatCount(0) // Explicitly set repeat count to 0 (runs once)
                             .withIntervalInSeconds(0))
@@ -98,14 +98,10 @@ public class DynamicScheduler {
     @EventListener
     public void onLichessTooManyExpired(LichessTooManyExpired lichessTooManyExpired) {
         try {
-            switch (lichessTooManyExpired.getExpirationType()) {
-                case GAMES:
-                    break;
-                case REQUESTS:
-                    resumeChallengeBotJob();
-                    break;
-                default:
-                    break;
+            switch (lichessTooManyExpired.expirationType()) {
+                case GAMES -> {}
+                case REQUESTS -> resumeChallengeBotJob();
+                default -> {}
             }
         } catch (SchedulerException e) {
             log.error("Error scheduling:", e);

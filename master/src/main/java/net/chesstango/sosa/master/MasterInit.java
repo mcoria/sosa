@@ -69,7 +69,7 @@ public class MasterInit implements Runnable {
 
         try {
             Thread.sleep(1000);
-            applicationEventPublisher.publishEvent(new LichessMainLoopFinished(this));
+            applicationEventPublisher.publishEvent(new LichessMainLoopFinished());
         } catch (InterruptedException e) {
             log.error("InterruptedException", e);
             Thread.currentThread().interrupt();

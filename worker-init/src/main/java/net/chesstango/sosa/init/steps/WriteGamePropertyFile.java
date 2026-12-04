@@ -14,8 +14,8 @@ import org.springframework.batch.infrastructure.repeat.RepeatStatus;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.io.File;
-import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
@@ -34,11 +34,10 @@ public class WriteGamePropertyFile implements Tasklet, StepExecutionListener {
 
     public WriteGamePropertyFile(@Value("${WORKER_INIT_DIRECTORY}") String propertyDirectoryStr) {
         this.directory = Path.of(propertyDirectoryStr);
-        File directoryFile = directory.toFile();
-        if (!directoryFile.exists()) {
+        if (!Files.exists(directory)) {
             throw new IllegalArgumentException("Directory does not exist: " + propertyDirectoryStr);
         }
-        if (!directoryFile.isDirectory()) {
+        if (!Files.isDirectory(directory)) {
             throw new IllegalArgumentException("Path is not a directory: " + propertyDirectoryStr);
         }
     }
@@ -49,29 +48,27 @@ public class WriteGamePropertyFile implements Tasklet, StepExecutionListener {
                 .getJobExecution()
                 .getExecutionContext();
         this.gameStart = (GameStart) executionContext.get("gameStart");
-        log.info("[{}] Writing property file", gameStart.getGameId());
+        log.info("[{}] Writing property file", gameStart.gameId());
     }
 
     @Override
     public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
         if (gameStart != null) {
-            writePropertyFile(gameStart.getGameId(), gameStart.getColor());
+            writePropertyFile(gameStart.gameId(), gameStart.color());
         }
         return RepeatStatus.FINISHED;
     }
 
     void writePropertyFile(String gameId, String color) {
-        try {
-            File propertyFile = directory.resolve("game.properties").toFile();
-
-            Properties props = new Properties();
-            props.setProperty("gameId", gameId);
-            props.setProperty("color", color);
-            props.store(new FileOutputStream(propertyFile), null);
-
+        Path propertyFile = directory.resolve("game.properties");
+        Properties props = new Properties();
+        props.setProperty("gameId", gameId);
+        props.setProperty("color", color);
+        try (var out = Files.newOutputStream(propertyFile)) {
+            props.store(out, null);
             log.info("Property file created successfully with gameId: {}", gameId);
             success = true;
-        } catch (Exception e) {
+        } catch (IOException e) {
             log.error("Error writing property file", e);
             success = false;
         }

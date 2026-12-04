@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
 /**
@@ -17,8 +18,6 @@ import java.util.function.Consumer;
 public class ChallengerBot {
     public static final int RATING_THRESHOLD = 300;
     public static final int COUNTER_CHALLENGER = 20;
-
-    private static final Random rand = new Random();
 
     private final LichessClient client;
 
@@ -49,7 +48,7 @@ public class ChallengerBot {
 
         List<Challenger> challengerTypesRandom = new ArrayList<>(this.challengerTypes);
 
-        Collections.shuffle(challengerTypesRandom, rand);
+        Collections.shuffle(challengerTypesRandom, ThreadLocalRandom.current());
 
         int counter = 0;
         for (User bot = botQueue.pickBot(); bot != null && counter < COUNTER_CHALLENGER; bot = botQueue.pickBot(), counter++) {
@@ -73,7 +72,7 @@ public class ChallengerBot {
         return Optional.empty();
     }
 
-    abstract static class Challenger {
+    abstract static sealed class Challenger permits BulletChallengerBot, BlitzChallengerBot, RapidChallengerBot {
         final StatsPerfType statsPerfType;
 
         final List<Consumer<ChallengesApiAuthCommon.ChallengeBuilder>> builders = new ArrayList<>();
@@ -98,13 +97,13 @@ public class ChallengerBot {
         }
 
         void consumeChallengeBuilder(ChallengesApiAuthCommon.ChallengeBuilder challengeBuilder) {
-            Consumer<ChallengesApiAuthCommon.ChallengeBuilder> challengeBuilderConsumer = builders.get(rand.nextInt(builders.size()));
+            Consumer<ChallengesApiAuthCommon.ChallengeBuilder> challengeBuilderConsumer = builders.get(ThreadLocalRandom.current().nextInt(builders.size()));
             challengeBuilderConsumer.accept(challengeBuilder);
         }
     }
 
 
-    class BulletChallengerBot extends Challenger {
+    final class BulletChallengerBot extends Challenger {
         public BulletChallengerBot() {
             super(StatsPerfType.bullet);
 
@@ -123,7 +122,7 @@ public class ChallengerBot {
         }
     }
 
-    class BlitzChallengerBot extends Challenger {
+    final class BlitzChallengerBot extends Challenger {
         public BlitzChallengerBot() {
             super(StatsPerfType.blitz);
 
@@ -148,7 +147,7 @@ public class ChallengerBot {
     }
 
 
-    class RapidChallengerBot extends Challenger {
+    final class RapidChallengerBot extends Challenger {
         public RapidChallengerBot() {
             super(StatsPerfType.rapid);
 
