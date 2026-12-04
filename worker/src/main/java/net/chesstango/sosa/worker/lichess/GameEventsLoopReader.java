@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -88,9 +89,11 @@ public class GameEventsLoopReader implements Runnable {
             this.startPosition = FEN.START_POSITION;
         } else if (gameVariant instanceof Variant.FromPosition fromPositionVariant) {
             Opt<String> someFen = fromPositionVariant.fen();
-            this.startPosition = FEN.from(someFen.get());
+            String fen = someFen.maybe()
+                    .orElseThrow(() -> new NoSuchElementException("FEN not found for FromPosition variant"));
+            this.startPosition = FEN.from(fen);
         } else {
-            throw new RuntimeException("GameVariant not supported variant");
+            throw new IllegalArgumentException("GameVariant not supported variant");
         }
 
         tangoController.setStartPosition(startPosition);

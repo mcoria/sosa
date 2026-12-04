@@ -99,13 +99,9 @@ public class DynamicScheduler {
     public void onLichessTooManyExpired(LichessTooManyExpired lichessTooManyExpired) {
         try {
             switch (lichessTooManyExpired.expirationType()) {
-                case GAMES:
-                    break;
-                case REQUESTS:
-                    resumeChallengeBotJob();
-                    break;
-                default:
-                    break;
+                case GAMES -> {}
+                case REQUESTS -> resumeChallengeBotJob();
+                default -> {}
             }
         } catch (SchedulerException e) {
             log.error("Error scheduling:", e);

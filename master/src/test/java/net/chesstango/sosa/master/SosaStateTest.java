@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -203,7 +204,7 @@ public class SosaStateTest {
         sosaState.setMyProfile(userAuth);
 
         assertThatThrownBy(() -> sosaState.getMyRating(StatsPerfType.blitz))
-                .isInstanceOf(RuntimeException.class)
-                .hasMessage("Rating not found");
+                .isInstanceOf(NoSuchElementException.class)
+                .hasMessage("Rating not found for type blitz");
     }
 }

@@ -112,7 +112,7 @@ public class SosaState {
         if (stats instanceof StatsPerf.StatsPerfGame statsPerfGame) {
             return statsPerfGame.rating();
         }
-        throw new RuntimeException("Rating not found");
+        throw new NoSuchElementException("Rating not found for type " + type);
     }
 
     public synchronized void expireWorker(int workerExpire) {
