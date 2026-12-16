@@ -142,7 +142,7 @@ public class GameEventsLoopReader implements Runnable {
             long wInc = state.winc().toMillis();
             long bInc = state.binc().toMillis();
 
-            String move = tangoController.goFast((int) wTime, (int) bTime, (int) wInc, (int) bInc, state.moveList());
+            String move = tangoController.goFast((int) wTime, (int) wInc, (int) bTime, (int) bInc, state.moveList());
 
             workerProducer.sendMove(move);
         }

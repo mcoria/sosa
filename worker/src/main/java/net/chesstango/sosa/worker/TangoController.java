@@ -89,12 +89,12 @@ public class TangoController implements AutoCloseable, SearchListener {
         session.setSearchListener(this);
     }
 
-    public String goFast(int wTime, int bTime, int wInc, int bInc, List<String> moves) {
+    public String goFast(int wTime, int wInc, int bTime, int bInc, List<String> moves) {
         try {
             log.info("[{}] Setting moves: {}", gameId, moves);
             session.setMoves(moves);
 
-            log.info("[{}] Going fast: wTime {} bTime {} wInc {} bInc {} moves {}", gameId, wTime, bTime, wInc, bInc, moves);
+            log.info("[{}] Going fast: wTime {} wInc {} bTime {} bInc {} moves {}", gameId, wTime, wInc, bTime, bInc, moves);
             Future<SearchResponse> searchResponseFuture = session.goFast(wTime, wInc, bTime, bInc);
 
             SearchResponse searchResponse = searchResponseFuture.get();
