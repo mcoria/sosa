@@ -56,7 +56,7 @@
         <resilience4j-spring-boot4.version>2.4.0</resilience4j-spring-boot4.version>
 
         <!-- Chesstango -->
-        <chesstango.version>1.11.0</chesstango.version>
+        <chesstango.version>1.12.0</chesstango.version>
     </properties>
 
     <dependencyManagement>
